@@ -2,20 +2,21 @@
 
 import { motion } from "framer-motion";
 import Image from "next/image";
+import { asset } from "@/lib/basePath";
 
 const features = [
   {
-    image: "/images/why/clarity.png",
+    image: asset("/images/why/clarity.png"),
     title: "Instant Clarity",
     description: "No more guessing what works.",
   },
   {
-    image: "/images/why/engagement.png",
+    image: asset("/images/why/engagement.png"),
     title: "Boost Engagement",
     description: "Get actionable suggestions to keep viewers hooked.",
   },
   {
-    image: "/images/why/radar.png",
+    image: asset("/images/why/radar.png"),
     title: "Audience Radar",
     description: "See who's tuning in, from where, and why.",
   },
@@ -66,7 +67,7 @@ export default function Features() {
             viewport={{ once: true }}
           >
             <Image
-              src="/images/why/logo.png"
+              src={asset("/images/why/logo.png")}
               alt="StreamSift Logo"
               width={300}
               height={300}
@@ -87,7 +88,7 @@ export default function Features() {
           {/* Background Image */}
           <div className="absolute left-1/2 top-0 transform -translate-x-1/2 z-0 w-screen h-full overflow-hidden">
             <Image
-              src="/images/why/background.png"
+              src={asset("/images/why/background.png")}
               alt="Why StreamSift Background"
               fill
               className="object-cover opacity-40"

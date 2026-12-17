@@ -1,0 +1,332 @@
+From 682827fbf8c725882b73857cfe28f069629c4475 Mon Sep 17 00:00:00 2001
+From: Claude <noreply@anthropic.com>
+Date: Thu, 17 Dec 2026 14:36:30 +0000
+Subject: [PATCH] Serve app under /streamsift basePath
+
+- Set basePath in next.config.js and expose it as NEXT_PUBLIC_BASE_PATH
+- Add lib/basePath.ts asset() helper for images, favicon and plain <a> links
+- Prefix Gilroy font URLs in globals.css
+- Redirect / to /streamsift via vercel.json (next.config redirects don't apply with output: export)
+
+Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
+Claude-Session: https://claude.ai/code/session_015EbQRmn7Wkouosy1tUdwyS
+---
+ app/analyze/page.tsx      |  3 ++-
+ app/globals.css           |  7 ++++---
+ app/layout.tsx            |  3 ++-
+ components/Features.tsx   | 11 ++++++-----
+ components/Footer.tsx     |  7 ++++---
+ components/Hero.tsx       | 11 ++++++-----
+ components/Navigation.tsx | 11 ++++++-----
+ lib/basePath.ts           |  8 ++++++++
+ next.config.js            |  6 ++++++
+ vercel.json               |  5 +++++
+ 10 files changed, 49 insertions(+), 23 deletions(-)
+ create mode 100644 lib/basePath.ts
+ create mode 100644 vercel.json
+
+diff --git a/app/analyze/page.tsx b/app/analyze/page.tsx
+index 925694f..434c650 100644
+--- a/app/analyze/page.tsx
++++ b/app/analyze/page.tsx
+@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
+ import { getVideoInfo, analyzeStatic, getLiveChatId, analyzeLive, connectTwitchChannel, disconnectTwitchChannel, getTwitchMessages, getTwitchAnalytics, getTwitchSuggestions, connectKickChannel, disconnectKickChannel, getKickMessages, getKickAnalytics, getKickSuggestions, getYouTubeSuggestions } from "@/app/services/api";
+ 
+ import TwitchPlayer from "@/components/TwitchPlayer";
++import { asset } from "@/lib/basePath";
+ 
+ const platforms = [
+     { id: "twitch", name: "Twitch" },
+@@ -702,7 +703,7 @@ function AnalyzeContent() {
+                                     ></iframe>
+                                 ) : (
+                                     <Image
+-                                        src="/images/analyze/analyze.png"
++                                        src={asset("/images/analyze/analyze.png")}
+                                         alt="Stream Preview"
+                                         width={800}
+                                         height={450}
+diff --git a/app/globals.css b/app/globals.css
+index 8114f9a..a89c3aa 100644
+--- a/app/globals.css
++++ b/app/globals.css
+@@ -1,7 +1,8 @@
++/* Font URLs include the basePath (/streamsift) because CSS cannot read NEXT_PUBLIC_BASE_PATH. Keep in sync with next.config.js. */
+ @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
+ @font-face {
+   font-family: "Gilroy";
+-  src: url("/fonts/Gilroy-Medium.woff2") format("woff2");
++  src: url("/streamsift/fonts/Gilroy-Medium.woff2") format("woff2");
+   font-weight: 500;
+   font-style: normal;
+   font-display: swap;
+@@ -9,7 +10,7 @@
+ 
+ @font-face {
+   font-family: "Gilroy";
+-  src: url("/fonts/Gilroy-Semibold.woff2") format("woff2");
++  src: url("/streamsift/fonts/Gilroy-Semibold.woff2") format("woff2");
+   font-weight: 600;
+   font-style: normal;
+   font-display: swap;
+@@ -17,7 +18,7 @@
+ 
+ @font-face {
+   font-family: "Gilroy";
+-  src: url("/fonts/Gilroy-Bold.woff2") format("woff2");
++  src: url("/streamsift/fonts/Gilroy-Bold.woff2") format("woff2");
+   font-weight: 700;
+   font-style: normal;
+   font-display: swap;
+diff --git a/app/layout.tsx b/app/layout.tsx
+index 354b1af..dbd1423 100644
+--- a/app/layout.tsx
++++ b/app/layout.tsx
+@@ -2,6 +2,7 @@ import type { Metadata } from "next";
+ import { Inter } from "next/font/google";
+ import "./globals.css";
+ import Footer from "@/components/Footer";
++import { asset } from "@/lib/basePath";
+ 
+ const inter = Inter({ subsets: ["latin"] });
+ 
+@@ -10,7 +11,7 @@ export const metadata: Metadata = {
+   description:
+     "Real-time audience intelligence tool for streamers and content creators. Get instant clarity on your audience engagement.",
+   icons: {
+-    icon: "/favicon.png",
++    icon: asset("/favicon.png"),
+   },
+ };
+ 
+diff --git a/components/Features.tsx b/components/Features.tsx
+index ec6e389..0df07a8 100644
+--- a/components/Features.tsx
++++ b/components/Features.tsx
+@@ -2,20 +2,21 @@
+ 
+ import { motion } from "framer-motion";
+ import Image from "next/image";
++import { asset } from "@/lib/basePath";
+ 
+ const features = [
+   {
+-    image: "/images/why/clarity.png",
++    image: asset("/images/why/clarity.png"),
+     title: "Instant Clarity",
+     description: "No more guessing what works.",
+   },
+   {
+-    image: "/images/why/engagement.png",
++    image: asset("/images/why/engagement.png"),
+     title: "Boost Engagement",
+     description: "Get actionable suggestions to keep viewers hooked.",
+   },
+   {
+-    image: "/images/why/radar.png",
++    image: asset("/images/why/radar.png"),
+     title: "Audience Radar",
+     description: "See who's tuning in, from where, and why.",
+   },
+@@ -66,7 +67,7 @@ export default function Features() {
+             viewport={{ once: true }}
+           >
+             <Image
+-              src="/images/why/logo.png"
++              src={asset("/images/why/logo.png")}
+               alt="StreamSift Logo"
+               width={300}
+               height={300}
+@@ -87,7 +88,7 @@ export default function Features() {
+           {/* Background Image */}
+           <div className="absolute left-1/2 top-0 transform -translate-x-1/2 z-0 w-screen h-full overflow-hidden">
+             <Image
+-              src="/images/why/background.png"
++              src={asset("/images/why/background.png")}
+               alt="Why StreamSift Background"
+               fill
+               className="object-cover opacity-40"
+diff --git a/components/Footer.tsx b/components/Footer.tsx
+index d7acfe0..45dec9e 100644
+--- a/components/Footer.tsx
++++ b/components/Footer.tsx
+@@ -2,6 +2,7 @@
+ 
+ import { useState } from "react";
+ import { useRouter } from "next/navigation";
++import { asset } from "@/lib/basePath";
+ 
+ export default function Footer() {
+   const router = useRouter();
+@@ -192,9 +193,9 @@ export default function Footer() {
+           </div>
+           
+           <div className="flex gap-8 text-gray-400 text-sm font-medium">
+-            <a href="/" className="hover:text-white transition-colors">Home</a>
+-            <a href="/#features" className="hover:text-white transition-colors">Features</a>
+-            <a href="/#team" className="hover:text-white transition-colors">Team</a>
++            <a href={asset("/")} className="hover:text-white transition-colors">Home</a>
++            <a href={asset("/#features")} className="hover:text-white transition-colors">Features</a>
++            <a href={asset("/#team")} className="hover:text-white transition-colors">Team</a>
+           </div>
+         </div>
+       </div>
+diff --git a/components/Hero.tsx b/components/Hero.tsx
+index 78fc683..a6abedf 100644
+--- a/components/Hero.tsx
++++ b/components/Hero.tsx
+@@ -3,6 +3,7 @@
+ import { motion } from "framer-motion";
+ import Image from "next/image";
+ import Link from "next/link";
++import { asset } from "@/lib/basePath";
+ 
+ export default function Hero() {
+   return (
+@@ -10,7 +11,7 @@ export default function Hero() {
+       {/* Earth at the bottom - positioned to show curved edge */}
+       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-[20%] lg:translate-y-[30%] w-[200vw] sm:w-[150vw] lg:w-[110vw] max-w-[2500px] z-0 pointer-events-none">
+         <Image
+-          src="/images/hero/Earth.png"
++          src={asset("/images/hero/Earth.png")}
+           alt="Earth"
+           width={2500}
+           height={1250}
+@@ -35,7 +36,7 @@ export default function Hero() {
+         }}
+       >
+         <Image
+-          src="/images/hero/kick.png"
++          src={asset("/images/hero/kick.png")}
+           alt="Kick"
+           width={140}
+           height={140}
+@@ -59,7 +60,7 @@ export default function Hero() {
+         }}
+       >
+         <Image
+-          src="/images/hero/youtube.png"
++          src={asset("/images/hero/youtube.png")}
+           alt="YouTube"
+           width={140}
+           height={140}
+@@ -85,7 +86,7 @@ export default function Hero() {
+         }}
+       >
+         <Image
+-          src="/images/hero/twitch.png"
++          src={asset("/images/hero/twitch.png")}
+           alt="Twitch"
+           width={150}
+           height={150}
+@@ -118,7 +119,7 @@ export default function Hero() {
+               className="inline-block"
+             >
+               <Image
+-                src="/images/hero/Analyze-btn.png"
++                src={asset("/images/hero/Analyze-btn.png")}
+                 alt="Analyze My Stream"
+                 width={300}
+                 height={80}
+diff --git a/components/Navigation.tsx b/components/Navigation.tsx
+index 2660ac5..25efc80 100644
+--- a/components/Navigation.tsx
++++ b/components/Navigation.tsx
+@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
+ import Image from "next/image";
+ import Link from "next/link";
+ import { usePathname } from "next/navigation";
++import { asset } from "@/lib/basePath";
+ 
+ export default function Navigation() {
+   const [isMenuOpen, setIsMenuOpen] = useState(false);
+@@ -29,7 +30,7 @@ export default function Navigation() {
+         {/* Logo */}
+         <Link href="/" className="flex items-center">
+           <Image
+-            src="/images/nav/Streamsift_logo.svg"
++            src={asset("/images/nav/Streamsift_logo.svg")}
+             alt="StreamSift"
+             width={140}
+             height={35}
+@@ -48,7 +49,7 @@ export default function Navigation() {
+               Home
+             </Link>
+             <a
+-              href="/#about"
++              href={asset("/#about")}
+               onClick={() => setActiveTab("about")}
+               className={`${activeTab === "about" ? "text-purple-400" : "text-gray-300"} font-semibold text-base hover:text-white transition-colors`}
+             >
+@@ -67,7 +68,7 @@ export default function Navigation() {
+         {/* Analyze My Stream Button */}
+         <Link href="/analyze" className="hidden lg:block">
+           <Image
+-            src="/images/nav/Analyze-btn.png"
++            src={asset("/images/nav/Analyze-btn.png")}
+             alt="Analyze My Stream"
+             width={180}
+             height={45}
+@@ -96,7 +97,7 @@ export default function Navigation() {
+               Home
+             </Link>
+             <a
+-              href="/#about"
++              href={asset("/#about")}
+               onClick={() => { setActiveTab("about"); setIsMenuOpen(false); }}
+               className={`block ${activeTab === "about" ? "text-purple-400" : "text-gray-300"} px-4 py-3 rounded-full font-semibold text-center hover:text-white transition-colors text-sm sm:text-base`}
+             >
+@@ -111,7 +112,7 @@ export default function Navigation() {
+             </Link>
+             <Link href="/analyze" className="flex justify-center pt-2">
+               <Image
+-                src="/images/nav/Analyze-btn.png"
++                src={asset("/images/nav/Analyze-btn.png")}
+                 alt="Analyze My Stream"
+                 width={160}
+                 height={40}
+diff --git a/lib/basePath.ts b/lib/basePath.ts
+new file mode 100644
+index 0000000..4b42f9f
+--- /dev/null
++++ b/lib/basePath.ts
+@@ -0,0 +1,8 @@
++// Single source of truth for the sub-path the app is served from.
++// Set in next.config.js (basePath + env), so it is inlined at build time.
++export const BASE_PATH = process.env.NEXT_PUBLIC_BASE_PATH || "";
++
++// Prefix a root-relative public path, e.g. asset("/images/hero/Earth.png").
++// Use this for <img>, next/image string src, plain <a href>, and metadata icons —
++// Next only adds basePath automatically to <Link>, router.push and /_next files.
++export const asset = (path: string) => `${BASE_PATH}${path}`;
+diff --git a/next.config.js b/next.config.js
+index abba31d..3056913 100644
+--- a/next.config.js
++++ b/next.config.js
+@@ -1,6 +1,12 @@
+ /** @type {import('next').NextConfig} */
++const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "/streamsift";
++
+ const nextConfig = {
+   output: 'export',
++  basePath,
++  env: {
++    NEXT_PUBLIC_BASE_PATH: basePath,
++  },
+   images: {
+     unoptimized: true,
+     domains: ["localhost"],
+diff --git a/vercel.json b/vercel.json
+new file mode 100644
+index 0000000..a7cc5cc
+--- /dev/null
++++ b/vercel.json
+@@ -0,0 +1,5 @@
++{
++  "redirects": [
++    { "source": "/", "destination": "/streamsift", "permanent": false }
++  ]
++}
+-- 
+2.43.0
+

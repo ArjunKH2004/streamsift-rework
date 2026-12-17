@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import Image from "next/image";
 import Link from "next/link";
+import { asset } from "@/lib/basePath";
 
 export default function Hero() {
   return (
@@ -10,7 +11,7 @@ export default function Hero() {
       {/* Earth at the bottom - positioned to show curved edge */}
       <div className="absolute bottom-0 left-1/2 transform -translate-x-1/2 translate-y-[20%] lg:translate-y-[30%] w-[200vw] sm:w-[150vw] lg:w-[110vw] max-w-[2500px] z-0 pointer-events-none">
         <Image
-          src="/images/hero/Earth.png"
+          src={asset("/images/hero/Earth.png")}
           alt="Earth"
           width={2500}
           height={1250}
@@ -35,7 +36,7 @@ export default function Hero() {
         }}
       >
         <Image
-          src="/images/hero/kick.png"
+          src={asset("/images/hero/kick.png")}
           alt="Kick"
           width={140}
           height={140}
@@ -59,7 +60,7 @@ export default function Hero() {
         }}
       >
         <Image
-          src="/images/hero/youtube.png"
+          src={asset("/images/hero/youtube.png")}
           alt="YouTube"
           width={140}
           height={140}
@@ -85,7 +86,7 @@ export default function Hero() {
         }}
       >
         <Image
-          src="/images/hero/twitch.png"
+          src={asset("/images/hero/twitch.png")}
           alt="Twitch"
           width={150}
           height={150}
@@ -118,7 +119,7 @@ export default function Hero() {
               className="inline-block"
             >
               <Image
-                src="/images/hero/Analyze-btn.png"
+                src={asset("/images/hero/Analyze-btn.png")}
                 alt="Analyze My Stream"
                 width={300}
                 height={80}

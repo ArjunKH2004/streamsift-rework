@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Inter } from "next/font/google";
 import "./globals.css";
 import Footer from "@/components/Footer";
+import { asset } from "@/lib/basePath";
 
 const inter = Inter({ subsets: ["latin"] });
 
@@ -10,7 +11,7 @@ export const metadata: Metadata = {
   description:
     "Real-time audience intelligence tool for streamers and content creators. Get instant clarity on your audience engagement.",
   icons: {
-    icon: "/favicon.png",
+    icon: asset("/favicon.png"),
   },
 };
 

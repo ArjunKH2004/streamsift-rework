@@ -5,6 +5,7 @@ import { Menu, X } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { asset } from "@/lib/basePath";
 
 export default function Navigation() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -29,7 +30,7 @@ export default function Navigation() {
         {/* Logo */}
         <Link href="/" className="flex items-center">
           <Image
-            src="/images/nav/Streamsift_logo.svg"
+            src={asset("/images/nav/Streamsift_logo.svg")}
             alt="StreamSift"
             width={140}
             height={35}
@@ -48,7 +49,7 @@ export default function Navigation() {
               Home
             </Link>
             <a
-              href="/#about"
+              href={asset("/#about")}
               onClick={() => setActiveTab("about")}
               className={`${activeTab === "about" ? "text-purple-400" : "text-gray-300"} font-semibold text-base hover:text-white transition-colors`}
             >
@@ -67,7 +68,7 @@ export default function Navigation() {
         {/* Analyze My Stream Button */}
         <Link href="/analyze" className="hidden lg:block">
           <Image
-            src="/images/nav/Analyze-btn.png"
+            src={asset("/images/nav/Analyze-btn.png")}
             alt="Analyze My Stream"
             width={180}
             height={45}
@@ -96,7 +97,7 @@ export default function Navigation() {
               Home
             </Link>
             <a
-              href="/#about"
+              href={asset("/#about")}
               onClick={() => { setActiveTab("about"); setIsMenuOpen(false); }}
               className={`block ${activeTab === "about" ? "text-purple-400" : "text-gray-300"} px-4 py-3 rounded-full font-semibold text-center hover:text-white transition-colors text-sm sm:text-base`}
             >
@@ -111,7 +112,7 @@ export default function Navigation() {
             </Link>
             <Link href="/analyze" className="flex justify-center pt-2">
               <Image
-                src="/images/nav/Analyze-btn.png"
+                src={asset("/images/nav/Analyze-btn.png")}
                 alt="Analyze My Stream"
                 width={160}
                 height={40}

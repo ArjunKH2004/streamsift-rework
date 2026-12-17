@@ -8,6 +8,7 @@ import { useSearchParams } from "next/navigation";
 import { getVideoInfo, analyzeStatic, getLiveChatId, analyzeLive, connectTwitchChannel, disconnectTwitchChannel, getTwitchMessages, getTwitchAnalytics, getTwitchSuggestions, connectKickChannel, disconnectKickChannel, getKickMessages, getKickAnalytics, getKickSuggestions, getYouTubeSuggestions } from "@/app/services/api";
 
 import TwitchPlayer from "@/components/TwitchPlayer";
+import { asset } from "@/lib/basePath";
 
 const platforms = [
     { id: "twitch", name: "Twitch" },
@@ -702,7 +703,7 @@ function AnalyzeContent() {
                                     ></iframe>
                                 ) : (
                                     <Image
-                                        src="/images/analyze/analyze.png"
+                                        src={asset("/images/analyze/analyze.png")}
                                         alt="Stream Preview"
                                         width={800}
                                         height={450}

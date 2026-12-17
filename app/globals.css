@@ -1,7 +1,8 @@
+/* Font URLs include the basePath (/streamsift) because CSS cannot read NEXT_PUBLIC_BASE_PATH. Keep in sync with next.config.js. */
 @import url("https://fonts.googleapis.com/css2?family=Inter:wght@100;200;300;400;500;600;700;800;900&display=swap");
 @font-face {
   font-family: "Gilroy";
-  src: url("/fonts/Gilroy-Medium.woff2") format("woff2");
+  src: url("/streamsift/fonts/Gilroy-Medium.woff2") format("woff2");
   font-weight: 500;
   font-style: normal;
   font-display: swap;
@@ -9,7 +10,7 @@
 
 @font-face {
   font-family: "Gilroy";
-  src: url("/fonts/Gilroy-Semibold.woff2") format("woff2");
+  src: url("/streamsift/fonts/Gilroy-Semibold.woff2") format("woff2");
   font-weight: 600;
   font-style: normal;
   font-display: swap;
@@ -17,7 +18,7 @@
 
 @font-face {
   font-family: "Gilroy";
-  src: url("/fonts/Gilroy-Bold.woff2") format("woff2");
+  src: url("/streamsift/fonts/Gilroy-Bold.woff2") format("woff2");
   font-weight: 700;
   font-style: normal;
   font-display: swap;

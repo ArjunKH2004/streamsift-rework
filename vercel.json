@@ -1,0 +1,5 @@
+{
+  "redirects": [
+    { "source": "/", "destination": "/streamsift", "permanent": false }
+  ]
+}

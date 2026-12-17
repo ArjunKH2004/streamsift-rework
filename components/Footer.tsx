@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { useRouter } from "next/navigation";
+import { asset } from "@/lib/basePath";
 
 export default function Footer() {
   const router = useRouter();
@@ -192,9 +193,9 @@ export default function Footer() {
           </div>
           
           <div className="flex gap-8 text-gray-400 text-sm font-medium">
-            <a href="/" className="hover:text-white transition-colors">Home</a>
-            <a href="/#features" className="hover:text-white transition-colors">Features</a>
-            <a href="/#team" className="hover:text-white transition-colors">Team</a>
+            <a href={asset("/")} className="hover:text-white transition-colors">Home</a>
+            <a href={asset("/#features")} className="hover:text-white transition-colors">Features</a>
+            <a href={asset("/#team")} className="hover:text-white transition-colors">Team</a>
           </div>
         </div>
       </div>
